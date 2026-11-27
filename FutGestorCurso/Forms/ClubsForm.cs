@@ -29,6 +29,7 @@ namespace FutGestorCurso.Forms
             createButton.Click += CreateButton_Click;
             cancelButton.Click += CancelButton_Click;
             updateButton.Click += UpdateButton_Click;
+            deleteButton.Click += DeleteButton_Click;
             clubsDataGridView.CellDoubleClick += ClubsDataGridView_CellDoubleClick;
         }
 
@@ -73,7 +74,7 @@ namespace FutGestorCurso.Forms
             foundationComboBox.SelectedItem = club.Foundation;
         }
 
-        private void CancelButton_Click(object? sender, EventArgs e)
+        private void ResetToCreate()
         {
             createButton.Visible = true;
             updateButton.Visible = false;
@@ -85,6 +86,26 @@ namespace FutGestorCurso.Forms
             cityTextBox.Text = string.Empty;
             stadiumTextBox.Text = string.Empty;
             foundationComboBox.SelectedItem = DateTime.Today.Year;
+        }
+
+        private void CancelButton_Click(object? sender, EventArgs e)
+        {
+            ResetToCreate();
+        }
+
+        private void DeleteButton_Click(object? sender, EventArgs e)
+        {
+            var confirm = MessageBox.Show("Você quer realmente remover esse time?", "Confirmação", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+
+            if (confirm == DialogResult.Yes)
+            {
+                int clubId = Convert.ToInt32(idTextBox.Text);
+                ClubService.DeleteById(clubId);
+                MessageBox.Show($"O clube '{nameTextBox.Text}' foi removido com sucesso!", "Times");
+                
+                UpdateClubsTable();
+                ResetToCreate();
+            }
         }
 
         private void UpdateButton_Click(object? sender, EventArgs e)

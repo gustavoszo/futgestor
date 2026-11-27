@@ -122,5 +122,68 @@ namespace FutGestorCurso.Repositories
                 Connection.Close();
             }
         }
+
+        internal void DeleteById(int id)
+        {
+            Connection.Open();
+            MySqlTransaction transaction = null;
+
+            try
+            {
+                transaction = Connection.BeginTransaction();
+
+                string query = @"DELETE FROM clubs WHERE id = @id";
+
+                MySqlCommand command = new MySqlCommand(query, Connection, transaction);
+                command.Parameters.AddWithValue("@id", id);
+
+                command.ExecuteNonQuery();
+                transaction.Commit();
+            }
+            catch (Exception ex)
+            {
+                transaction?.Rollback();
+                throw new Exception("Ocorreu um erro ao tentar remover o clube: " + ex.Message);
+            }
+            finally
+            {
+                Connection.Close();
+            }
+        }
+
+        internal Club GetById(int id)
+        {
+            Connection.Open();
+
+            try
+            {
+                string query = @"SELECT * FROM clubs
+                               WHERE id = @id";
+
+                MySqlCommand command = new MySqlCommand(query, Connection);
+                command.Parameters.AddWithValue("@id", id);
+
+                using (MySqlDataReader reader = command.ExecuteReader())
+                {
+                    if (reader.Read())
+                    {
+                        return new Club(
+                             reader.GetInt32("id"),
+                             reader.GetString("name"),
+                             reader.GetString("city"),
+                             reader.GetString("stadium"),
+                             reader.GetInt32("foundation_year")
+                        );
+                    }
+                }
+                return null;
+            }
+            catch (Exception ex)
+            {
+                throw new Exception("Ocorreu um erro ao buscar o clube por id: " + ex.Message);
+            }
+            finally
+            { Connection.Close(); }
+        }
     }
 }

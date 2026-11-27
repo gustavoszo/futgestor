@@ -32,5 +32,15 @@ namespace FutGestorCurso.Services
             return ClubRepository.GetAll();
         }
 
+        public Club GetById(int id)
+        {
+            return ClubRepository.GetById(id);
+        }
+
+        public void DeleteById(int id)
+        {
+            ClubRepository.DeleteById(id);
+        }
+
     }
 }

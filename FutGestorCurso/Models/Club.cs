@@ -8,6 +8,7 @@ namespace FutGestorCurso.Models
 {
     public class Club
     {
+        public Club() { }
 
         public Club(int id, string name, string city, string stadium, int foundation)
         {
@@ -31,5 +32,10 @@ namespace FutGestorCurso.Models
         public string City { get; set; }
         public string Stadium { get; set; }
         public int Foundation { get; set; }
+
+        public override string ToString()
+        {
+            return Name;
+        }
     }
 }
