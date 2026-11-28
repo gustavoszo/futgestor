@@ -48,9 +48,7 @@ namespace FutGestorCurso.Repositories
                 throw new Exception("Ocorreu um erro ao tentar salvar o clube: " + ex.Message);
             }
             finally
-            {
-                Connection.Close();
-            }
+            { Connection.Close(); }
         }
 
         public List<Club> GetAll()
@@ -117,10 +115,8 @@ namespace FutGestorCurso.Repositories
                 transaction?.Rollback();
                 throw new Exception("Ocorreu um erro ao tentar atualizar o clube: " + ex.Message);
             }
-            finally
-            {
-                Connection.Close();
-            }
+            finally 
+            { Connection.Close(); }
         }
 
         internal void DeleteById(int id)
@@ -145,10 +141,7 @@ namespace FutGestorCurso.Repositories
                 transaction?.Rollback();
                 throw new Exception("Ocorreu um erro ao tentar remover o clube: " + ex.Message);
             }
-            finally
-            {
-                Connection.Close();
-            }
+            finally { Connection.Close(); }
         }
 
         internal Club GetById(int id)
@@ -185,5 +178,6 @@ namespace FutGestorCurso.Repositories
             finally
             { Connection.Close(); }
         }
+
     }
 }

@@ -19,10 +19,7 @@ namespace FutGestorCurso.Services
             ClubService = clubService;
         }
 
-        public void Create(Player player)
-        {
-            PlayerRepository.Create(player);
-        }
+        public void Create(Player player) => PlayerRepository.Create(player);
 
         public List<Player> GetAll()
         {
@@ -32,6 +29,18 @@ namespace FutGestorCurso.Services
                 player.Club = ClubService.GetById(player.Club.Id);
 
             return players;
+        }
+
+        public List<Player> GetAllByClub(Club club) => PlayerRepository.GetAllByClub(club);
+
+        internal void Update(Player player)
+        {
+            PlayerRepository.Update(player);
+        }
+
+        public void Delete(int id)
+        {
+            PlayerRepository.DeleteById(id);
         }
     }
 }
